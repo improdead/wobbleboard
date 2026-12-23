@@ -1,0 +1,61 @@
+/* Small hand-drawn sketches used inside the pictures: [width, height, draw]. */
+const seg = (a, pts, c = "edge", sw = 1.7) => a.wire(pts, { c: T(c), head: false, sw, r: 3 });
+const scrib = (a, x, y, w, c = "faint", sw = 1.7) => a.out.push(`<path d="M${x},${y} q${w * 0.25},-2 ${w * 0.5},0 t${w * 0.5},0" fill="none" stroke="${T(c)}" stroke-width="${sw}" stroke-linecap="round"/>`);
+const win = (a, w, h, tone = "edge", x = 0, y = 0) => { a.rect(x + 1, y + 1, w - 2, h - 2, { stroke: T(tone), r: 6 }); seg(a, [[x + 2, y + 17], [x + w - 2, y + 17]], tone, 1.4); for (const c of [9, 17, 25]) a.dot(x + c, y + 9.5, 2.2, tone); };
+const paper = (a, w, h, tone = "edge", fill = "panel", x = 0, y = 0) => { const p = `M${x + 1},${y + 1} L${x + w - 16},${y + 1.6} L${x + w - 1},${y + 16} L${x + w - 1.6},${y + h - 1} L${x + 1.4},${y + h - 1.6} Z`; a.out.push(`<path d="${p}" fill="${T(fill)}" stroke="${T(tone)}" stroke-width="1.7" stroke-linejoin="round"/><path d="M${x + w - 16},${y + 2} L${x + w - 15.4},${y + 16.4} L${x + w - 2},${y + 16}" fill="none" stroke="${T(tone)}" stroke-width="1.5" stroke-linejoin="round"/>`); };
+const octagon = (x, y, r) => Array.from({ length: 8 }, (_, i) => { const t = Math.PI / 8 + (i * Math.PI) / 4; return `${P(x + Math.cos(t) * r)},${P(y + Math.sin(t) * r)}`; }).join(" ");
+const robot = (a, x, y, tone, face) => {
+  seg(a, [[x + 35, y + 3], [x + 35, y + 14]], tone); a.dot(x + 35, y + 4, 3.4, tone); a.rect(x + 7, y + 14, 56, 42, { stroke: T(tone), r: 9 });
+  seg(a, [[x + 2, y + 28], [x + 2, y + 42]], tone, 2.4); seg(a, [[x + 68, y + 28], [x + 68, y + 42]], tone, 2.4);
+  if (face === "?") return a.text(x + 35, y + 44, "?", { size: 22, a: "middle", fill: T("redText") });
+  a.dot(x + 24, y + 32, 4, tone); a.dot(x + 46, y + 32, 4, tone); a.out.push(`<path d="M${x + 24},${y + (face === "ok" ? 43 : 46)} q11,${face === "ok" ? 7 : 0} 22,0" fill="none" stroke="${T(tone)}" stroke-width="1.8" stroke-linecap="round"/>`);
+};
+// Yellow windows are fakes. Real ones are grey.
+const login = (a, tone, button) => { win(a, 120, 88, tone); for (const y of [26, 45]) a.rect(28, y, 64, 14, { stroke: T(tone), sw: 1.4, r: 3 }); for (let i = 0; i < 5; i += 1) a.dot(35 + i * 7, 52, 1.8, tone); a.rect(40, 65, 40, 14, { fill: T(button), stroke: T(button), sw: 1.2, r: 3 }); };
+const json = (a, tone, brace, words) => { win(a, 120, 88, tone); a.text(22, 62, "{", { size: 34, a: "middle", fill: T(brace) }); a.text(98, 62, "}", { size: 34, a: "middle", fill: T(brace) }); [[38, 34, 16], [60, 34, 24], [38, 49, 22], [66, 49, 16], [38, 64, 14], [58, 64, 26]].forEach(([x, y, w], i) => scrib(a, x, y, w, i % 2 ? "faint" : words, 2.2)); };
+const ART = {
+  rack: [70, 62, (a) => { for (const y of [1, 22, 43]) { a.rect(1, y, 68, 17, { stroke: T("amber"), r: 4 }); a.dot(11, y + 8.5, 2.6, "amber"); scrib(a, 24, y + 8.5, 34, "amber"); } }],
+  crate: [66, 62, (a) => { a.rect(1, 14, 64, 47, { stroke: T("amber"), r: 3 }); seg(a, [[2, 15], [12, 2], [54, 2], [64, 15]], "amber"); a.rect(26, 14, 14, 18, { fill: T("amberBox"), stroke: T("amber"), r: 1, sw: 1.4 }); scrib(a, 10, 50, 20, "amber"); }],
+  // Browser windows
+  shop: [120, 88, (a) => { win(a, 120, 88); ["skyBox", "amberBox", "greenBox"].forEach((f, i) => { const x = 11 + i * 35; a.rect(x, 26, 28, 28, { fill: T(f), stroke: T(["sky", "amber", "green"][i]), sw: 1.4, r: 3 }); scrib(a, x + 2, 64, 24); scrib(a, x + 2, 74, 14); }); }],
+  error: [120, 88, (a) => { win(a, 120, 88, "red"); a.text(60, 61, "403", { mono: true, size: 32, a: "middle", fill: T("redText") }); scrib(a, 38, 75, 44, "red"); }],
+  login: [120, 88, (a) => login(a, "amber", "amber")], signin: [120, 88, (a) => login(a, "edge", "sky")],
+  code: [120, 88, (a) => { win(a, 120, 88, "amber"); [[12, 28, "amber"], [22, 40, "faint"], [66, 26, "amber"], [22, 30, "faint"], [56, 44, "faint"], [12, 20, "amber"]].forEach(([x, w, c], i) => scrib(a, x, [30, 43, 43, 56, 56, 71][i], w, c, 2.2)); }],
+  api: [120, 88, (a) => json(a, "amber", "amberText", "amber")], data: [120, 88, (a) => json(a, "edge", "ink", "sky")],
+  dash: [120, 88, (a) => { win(a, 120, 88); seg(a, [[38, 18], [38, 86]], "edge", 1.4); [30, 44, 58, 72].forEach((y, i) => scrib(a, 9, y, 20, i > 1 ? "sky" : "faint", i > 1 ? 2.6 : 2)); a.rect(47, 26, 64, 20, { stroke: T("faint"), sw: 1.3, r: 2 }); a.rect(47, 53, 64, 24, { fill: T("skyBox"), stroke: T("sky"), sw: 1.4, r: 2 }); }],
+  chart: [120, 88, (a) => { win(a, 120, 88); [16, 30, 22, 46, 34].forEach((h, i) => a.rect(16 + i * 19, 78 - h, 12, h, { fill: T(i === 3 ? "redBox" : "skyBox"), stroke: T(i === 3 ? "red" : "sky"), sw: 1.4, r: 2 })); }],
+  same: [150, 66, (a) => { for (const x of [0, 94]) { win(a, 56, 60, "edge", x, 3); a.rect(x + 9, 28, 16, 16, { fill: T("skyBox"), stroke: T("sky"), sw: 1.3, r: 2 }); scrib(a, x + 31, 32, 16); scrib(a, x + 31, 41, 12); scrib(a, x + 9, 54, 36); } seg(a, [[67, 30], [83, 30]], "green", 2.4); seg(a, [[67, 38], [83, 38]], "green", 2.4); }],
+  // Papers
+  env: [64, 78, (a) => { paper(a, 64, 78, "amber", "panel"); a.text(9, 21, ".env", { mono: true, size: 14, fill: T("amberText") }); scrib(a, 9, 34, 42); scrib(a, 9, 45, 32); a.rect(8, 53, 47, 14, { fill: T("amberBox"), stroke: T("amber"), sw: 1.3, r: 3 }); scrib(a, 14, 60, 34, "amber", 2.2); }],
+  config: [64, 78, (a) => { paper(a, 64, 78, "amber", "panel"); a.text(12, 25, "{", { size: 17, fill: T("amberText") }); [[18, 36, 30], [18, 47, 22], [18, 58, 28]].forEach(([x, y, w]) => scrib(a, x, y, w)); a.text(12, 73, "}", { size: 17, fill: T("amberText") }); }],
+  notes: [64, 78, (a) => { paper(a, 64, 78); [26, 38, 50, 62].forEach((y, i) => scrib(a, 10, y, [38, 44, 30, 40][i])); }],
+  redact: [64, 78, (a) => { paper(a, 64, 78); [[10, 24, 0, 34], [10, 36, 1, 40], [10, 48, 0, 26], [10, 60, 1, 32]].forEach(([x, y, k, w]) => (k ? a.rect(x, y - 5, w, 10, { fill: T("ink"), stroke: T("ink"), sw: 1.2, r: 1 }) : scrib(a, x, y, w))); }],
+  report: [64, 78, (a) => { paper(a, 64, 78); scrib(a, 10, 24, 30); scrib(a, 10, 35, 40); [10, 20, 14].forEach((h, i) => a.rect(12 + i * 15, 68 - h, 9, h, { fill: T(i === 1 ? "redBox" : "skyBox"), stroke: T(i === 1 ? "red" : "sky"), sw: 1.3, r: 1 })); }],
+  list: [70, 80, (a) => { a.rect(1, 6, 68, 73, { r: 5 }); a.rect(22, 1, 26, 10, { fill: T("area"), r: 3, sw: 1.4 }); [26, 44, 62].forEach((y, i) => { a.dot(15, y, 4, i === 1 ? "red" : "faint"); scrib(a, 25, y, 34, i === 1 ? "red" : "faint", 2); }); seg(a, [[8, 46], [63, 41]], "red", 2.2); }],
+  allow: [70, 80, (a) => { a.rect(1, 6, 68, 73, { r: 5 }); a.rect(22, 1, 26, 10, { fill: T("area"), r: 3, sw: 1.4 }); [26, 44, 62].forEach((y) => { a.out.push(`<path d="M10,${y} l4,4 l7,-9" fill="none" stroke="${T("green")}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`); scrib(a, 29, y, 30); }); }],
+  // Things
+  lens: [104, 74, (a) => { a.rect(1, 20, 90, 30, { r: 4 }); a.text(9, 41, "'OR 1=1", { mono: true, size: 15, fill: T("redText") }); a.dot(62, 35, 23, "panel"); a.ring(62, 35, 23, "none", T("ink"), 2); a.text(62, 42, "1=1", { mono: true, size: 19, a: "middle", fill: T("redText") }); seg(a, [[79, 52], [99, 71]], "ink", 4.2); }],
+  bait: [78, 92, (a) => { seg(a, [[67, 0], [67, 11]], "faint", 1.5); paper(a, 58, 58, "amber", "panel", 1, 22); a.text(9, 42, ".env", { mono: true, size: 14, fill: T("amberText") }); scrib(a, 10, 54, 32); scrib(a, 10, 65, 22); a.ring(67, 15, 3.8, T("panel"), T("ink"), 1.8); a.out.push(`<path d="M67,19 V66 q0,20 -17,20 q-16,0 -16,-18 m-7,9 l7,-10 l7,8" fill="none" stroke="${T("ink")}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`); }],
+  token: [104, 52, (a) => { a.out.push(`<path d="M16,3 L100,3.6 Q102,4 102,8 L101.4,44 Q101,49 97,49 L16,48.6 L2,26 Z" fill="${T("amberBox")}" stroke="${T("amber")}" stroke-width="1.8" stroke-linejoin="round"/>`); a.ring(18, 26, 4, T("panel"), T("amber"), 1.6); a.text(62, 32, "7f3a91", { mono: true, size: 16, a: "middle", fill: T("amberText") }); }],
+  jail: [78, 78, (a) => { a.face(39, 40, 27, "bad"); for (const x of [10, 29, 48, 67]) seg(a, [[x, 4], [x, 75]], "ink", 2.6); seg(a, [[4, 5], [74, 5]], "ink", 2.6); seg(a, [[4, 74], [74, 74]], "ink", 2.6); }],
+  tally: [100, 58, (a) => { for (const g of [0, 54]) { for (let i = 0; i < 4; i += 1) seg(a, [[g + 7 + i * 10, 6], [g + 6 + i * 10, 52]], "red", 2.6); seg(a, [[g, 44], [g + 44, 14]], "red", 2.6); } }],
+  clock: [58, 58, (a) => { a.ring(29, 29, 26, T("panel"), T("ink"), 2); seg(a, [[29, 29], [29, 13]], "ink", 2.4); seg(a, [[29, 29], [40, 35]], "ink", 2.4); a.dot(29, 29, 2.6, "ink"); }],
+  stop: [66, 66, (a) => { a.out.push(`<polygon points="${octagon(33, 33, 32)}" fill="${T("red")}" stroke="${T("red")}" stroke-width="1.6" stroke-linejoin="round"/><polygon points="${octagon(33, 33, 27)}" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>`); a.icon("hand", 17, 16, 33, "#fff"); }],
+  db: [64, 64, (a) => a.out.push(`<path d="M4,12 V52 C4,64 60,64 60,52 V12" fill="${T("panel")}" stroke="${T("edge")}" stroke-width="1.8"/><ellipse cx="32" cy="12" rx="28" ry="9.5" fill="${T("panel")}" stroke="${T("edge")}" stroke-width="1.8"/><path d="M4,26 C5,38 59,38 60,26 M4,39.5 C5,51 59,51 60,39.5" fill="none" stroke="${T("edge")}" stroke-width="1.6"/>`)],
+  key: [88, 40, (a) => { a.ring(19, 20, 16, T("amberBox"), T("amber"), 2.2); a.dot(14, 20, 4, "amber"); seg(a, [[35, 20], [84, 20]], "amber", 3.4); seg(a, [[82, 20], [82, 32]], "amber", 3.4); seg(a, [[69, 20], [69, 29]], "amber", 3.4); }],
+  address: [150, 40, (a) => { a.rect(1, 1, 148, 38, { r: 19 }); a.icon("globe", 9, 10, 20, T("green")); a.text(35, 25, "yourdomain.com", { mono: true, size: 12.5 }); }],
+  toggle: [170, 40, (a) => { a.rect(1, 1, 168, 38, { r: 8 }); a.rect(84, 4, 82, 32, { fill: T("greenBox"), stroke: T("green"), r: 6, sw: 1.5 }); a.text(43, 26, "Monitor", { size: 15, a: "middle", fill: T("sub") }); a.text(125, 26, "Blocking", { size: 15, a: "middle", fill: T("greenText") }); }],
+  faces: [92, 50, (a) => { a.face(24, 25, 21, "bad"); a.face(68, 25, 21, "bad"); }],
+  crowd: [104, 62, (a) => { a.face(24, 36, 19, "bad"); a.face(80, 36, 19, "bad"); a.face(52, 28, 23, "bad"); }],
+  ai: [70, 60, (a) => robot(a, 0, 0, "red")], unknown: [70, 60, (a) => robot(a, 0, 0, "red", "?")], bot: [70, 60, (a) => robot(a, 0, 0, "green", "ok")],
+  script: [70, 60, (a) => { win(a, 70, 54, "red", 0, 3); a.icon("terminal", 20, 23, 30, T("red")); }],
+  nametag: [84, 56, (a) => { a.rect(1, 1, 82, 54, { r: 6 }); a.rect(1, 1, 82, 17, { fill: T("sky"), stroke: T("sky"), r: 5 }); a.text(42, 14, "hello", { size: 11.5, a: "middle", fill: "#fff" }); scrib(a, 18, 38, 48, "ink", 2.4); }],
+  marker: [90, 50, (a) => { scrib(a, 2, 8, 80); a.rect(16, 17, 48, 16, { fill: T("amberBox"), stroke: T("amber"), r: 3, sw: 1.4 }); scrib(a, 22, 25, 36, "amber", 2.4); scrib(a, 2, 25, 10); scrib(a, 70, 25, 14); scrib(a, 2, 43, 62); }],
+  timing: [96, 34, (a) => { for (let g = 0; g < 3; g += 1) for (let j = 0; j < 3; j += 1) seg(a, [[6 + g * 36 + j * 7, 4], [6 + g * 36 + j * 7, 30]], "ink", 2.4); }],
+  path: [96, 46, (a) => { seg(a, [[12, 34], [36, 12], [60, 34], [84, 12]], "faint", 1.7); [[12, 34], [36, 12], [60, 34], [84, 12]].forEach(([x, y], i) => { a.ring(x, y, 10, T("panel"), T("ink"), 1.6); a.text(x, y + 5, i + 1, { size: 11.5, a: "middle" }); }); }],
+  // A new password, a dead link, other devices signed out, five tries
+  newpass: [120, 88, (a) => { win(a, 120, 88); a.rect(18, 29, 84, 17, { sw: 1.4, r: 3 }); for (let i = 0; i < 6; i += 1) a.dot(27 + i * 8, 37.5, 2, "ink"); a.rect(38, 57, 44, 17, { fill: T("green"), stroke: T("green"), sw: 1.4, r: 3 }); }],
+  five: [46, 58, (a) => { for (let i = 0; i < 4; i += 1) seg(a, [[7 + i * 10, 6], [6 + i * 10, 52]], "red", 2.6); seg(a, [[0, 44], [44, 14]], "red", 2.6); }],
+  gone: [120, 88, (a) => { win(a, 120, 88, "red"); a.icon("unlink", 42, 24, 36, T("red")); a.rect(34, 67, 52, 13, { stroke: T("faint"), sw: 1.4, r: 3 }); scrib(a, 44, 73.5, 32); }],
+  devices: [130, 88, (a) => { a.rect(9, 8, 76, 50, { r: 5 }); seg(a, [[2, 66], [92, 66]], "edge", 2.6); a.rect(98, 22, 30, 50, { r: 6 }); for (const [x, y] of [[47, 33], [113, 47]]) seg(a, [[x - 8, y - 8], [x + 8, y + 8]], "red", 2.6), seg(a, [[x + 8, y - 8], [x - 8, y + 8]], "red", 2.6); }],
+};
