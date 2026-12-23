@@ -1,0 +1,14 @@
+{
+  "name": "wobbleboard",
+  "owner": {
+    "name": "improdead"
+  },
+  "description": "Clickable whiteboard drawings that explain how something works.",
+  "plugins": [
+    {
+      "name": "wobbleboard",
+      "source": "./",
+      "description": "Clickable whiteboard drawings that explain how something works."
+    }
+  ]
+}

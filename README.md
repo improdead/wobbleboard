@@ -3,6 +3,10 @@
 Whiteboard drawings that explain how something works. A skill for Claude Code
 and Cursor.
 
+```bash
+npx skills add improdead/wobbleboard -g -y
+```
+
 ![A password reset, drawn on a wobbleboard](examples/pictures/password-reset.png)
 
 It answers "what happens, step by step?" and "what happens when it goes wrong?".
@@ -14,21 +18,33 @@ Everything in these pictures is made up.
 
 ## Install
 
+**One command**, for Claude Code and Cursor. It asks nothing:
+
 ```bash
-git clone https://github.com/improdead/wobbleboard.git ~/.claude/skills/wobbleboard
+npx skills add improdead/wobbleboard -g -y
 ```
 
-Claude Code picks it up from there. Cursor's docs say it reads the same folder.
+**Or inside Claude Code**, with nothing else needed:
+
+```
+/plugin install wobbleboard --marketplace improdead/wobbleboard
+```
+
+**Or ask your agent**: "Install the skill from github.com/improdead/wobbleboard".
+
+Then start a new session. Drawing needs Node 22 or newer and Chrome; there is
+nothing else to set up and no key to add.
+
+To update, run `npx skills update wobbleboard -g`. To remove it, run
+`npx skills remove wobbleboard -g`.
 
 ## Use
 
-Type `/wobbleboard`, or just ask:
+Type `/wobbleboard` (`/wobbleboard:wobbleboard` if you used the plugin), or just ask:
 
 > Draw how our password reset works. It's for a customer.
 
 ## Draw by hand
-
-The scripts need Node 22 and Chrome, and install nothing.
 
 ```bash
 cd ~/.claude/skills/wobbleboard
