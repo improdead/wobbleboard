@@ -32,7 +32,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export async function launch() {
   if (typeof WebSocket === "undefined") throw new Error(`Node 22 or newer is needed (this is ${process.version}).`);
-  const dir = mkdtempSync(join(tmpdir(), "illustration-"));
+  const dir = mkdtempSync(join(tmpdir(), "wobbleboard-"));
   const child = spawn(findChrome(), ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--no-first-run", "--hide-scrollbars", "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", "--force-color-profile=srgb", "--allow-file-access-from-files", "about:blank"], { stdio: "ignore" });
   const portFile = join(dir, "DevToolsActivePort");
   for (let i = 0; i < 200 && !(existsSync(portFile) && readFileSync(portFile, "utf8").includes("\n")); i += 1) await sleep(50);

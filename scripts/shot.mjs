@@ -1,13 +1,13 @@
 // One picture of a page: node shot.mjs <file.html|.svg|folder> <out.png> [--width 1440] [--height 900] [--scale 2] [--hash attack] [--zoom x,y,w,h] [--select css]
 // --zoom cuts out a part, in page pixels, for a close look. --select cuts out one element.
-import { existsSync, mkdirSync, statSync } from "node:fs";
+import { mkdirSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { launch } from "./browser.mjs";
 const args = process.argv.slice(2); const opt = {}; const rest = [];
 for (let i = 0; i < args.length; i += 1) if (args[i].startsWith("--")) opt[args[i].slice(2)] = args[(i += 1)]; else rest.push(args[i]);
 const [file, out] = rest; if (!file || !out) { console.log("node shot.mjs <page|folder> <out.png> [--width 1440] [--height 900] [--scale 2] [--hash name] [--zoom x,y,w,h] [--select css]"); process.exit(1); }
-let path = resolve(file); if (statSync(path).isDirectory()) path = ["index.html", "figure.html"].map((n) => join(path, n)).find(existsSync);
+let path = resolve(file); if (statSync(path).isDirectory()) path = join(path, "index.html");
 mkdirSync(dirname(resolve(out)), { recursive: true });
 const b = await launch();
 try {

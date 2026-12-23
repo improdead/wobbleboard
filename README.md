@@ -1,71 +1,55 @@
-# Illustration
+# Wobbleboard
 
-A skill for Claude Code and Cursor that draws how something works, in two
-finished styles. It comes with the drawing kits, the rules behind them, and
-scripts that find overlaps, cut-off words and dead clicks.
+Whiteboard drawings that explain how something works. A skill for Claude Code
+and Cursor.
 
-## Sketch
+![A password reset, drawn on a wobbleboard](examples/pictures/password-reset.png)
 
-A clickable whiteboard page for "what happens, step by step". Every part opens
-its own full picture.
+It answers "what happens, step by step?" and "what happens when it goes wrong?".
+The result is a web page: click a part, and it opens its own full picture.
 
-![A password reset, drawn as a sketch](examples/pictures/sketch.png)
-
-## Isometric
-
-Solid blocks on white plates for "what is this made of, and what talks to what".
-
-![A small company's servers, drawn as an isometric map](examples/pictures/iso-map.png)
-
-It also draws a system as a place people walk through:
-
-![A sign-in, drawn as a gate and rooms](examples/pictures/iso-scene.png)
+![One click deeper: what happens when you ask for a link](examples/pictures/password-reset-inside.png)
 
 Everything in these pictures is made up.
 
 ## Install
 
 ```bash
-git clone https://github.com/improdead/illustration.git ~/.claude/skills/illustration
+git clone https://github.com/improdead/wobbleboard.git ~/.claude/skills/wobbleboard
 ```
 
 Claude Code picks it up from there. Cursor's docs say it reads the same folder.
 
 ## Use
 
-Type `/illustration`, or just ask:
+Type `/wobbleboard`, or just ask:
 
 > Draw how our password reset works. It's for a customer.
 
-> Make a map of what we run on, from this docker-compose file.
-
-The skill picks the style, or you can name one.
-
-## Use the kit by hand
+## Draw by hand
 
 The scripts need Node 22 and Chrome, and install nothing.
 
 ```bash
-cd ~/.claude/skills/illustration
-node scripts/new.mjs sketch ~/my-picture      # or: iso
-node scripts/check.mjs ~/my-picture           # overlaps, cut-off words, loose lines
-node scripts/clicks.mjs ~/my-picture          # sketch pages: every part and button
-node scripts/export.mjs ~/my-picture          # PNGs, and a sketch as one web page
+cd ~/.claude/skills/wobbleboard
+node scripts/new.mjs ~/my-picture        # then edit posters.js
+node scripts/check.mjs ~/my-picture      # overlaps, cut-off words, hidden arrows
+node scripts/clicks.mjs ~/my-picture     # every part, Back, the keyboard, a phone
+node scripts/export.mjs ~/my-picture     # PNGs, and the page as one file
 ```
 
-To try the clickable example, open `examples/sketch/index.html` in a browser.
+To click through the example, open `examples/password-reset/index.html`.
 
 ## What's inside
 
-| | |
-|---|---|
-| [SKILL.md](SKILL.md) | The process, and the rules with the reason for each |
-| [references/](references) | How to draw each style |
-| [kit/](kit) | The drawing code, with icons, logos and fonts. `kit/react` is for figures inside an app |
-| [examples/](examples) | The pictures above, and sheets of every ready-made drawing: [sketch](examples/pictures/parts-sketch.png), [isometric](examples/pictures/parts-iso.png) |
-| [scripts/](scripts) | Start, check, click through, export |
+- [SKILL.md](SKILL.md): the process, and the rules with the reason for each
+- [references/drawing.md](references/drawing.md): the grid, the helpers and the layouts
+- [kit/](kit): the drawing code, with [every ready-made drawing](examples/pictures/parts.png)
+- [examples/](examples) and [scripts/](scripts)
 
-The mark in the corner of a sketch is Trident's. Put your own in
-`kit/sketch/brand.js`.
+The mark in the corner is Trident's. Put your own in `kit/brand.js`.
 
 Fonts, icons and logos belong to their makers. See [LICENSES.md](LICENSES.md).
+
+For a map of what a system is made of, there is
+[Stackyard](https://github.com/improdead/stackyard).

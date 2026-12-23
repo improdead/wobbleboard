@@ -9,7 +9,7 @@ const args = process.argv.slice(2); const opt = {}; const rest = [];
 for (let i = 0; i < args.length; i += 1) if (args[i].startsWith("--")) opt[args[i].slice(2)] = args[(i += 1)]; else rest.push(args[i]);
 const [kind, what, folder = "."] = rest; const stop = (s) => { console.log(s); process.exit(1); };
 if (!["icon", "logo"].includes(kind) || !what) stop('node add.mjs icon|logo <name|file.svg> <folder> [--as key] [--name "Shown name"] [--color "#hex"]');
-const file = ["js", "mjs"].map((e) => join(resolve(folder), `${kind}s.${e}`)).find(existsSync); if (!file) stop(`No ${kind}s.js or ${kind}s.mjs in ${resolve(folder)}`);
+const file = join(resolve(folder), `${kind}s.js`); if (!existsSync(file)) stop(`No ${kind}s.js in ${resolve(folder)}`);
 const get = async (u) => { const r = await fetch(u); return r.ok ? r.text() : null; };
 const inside = (s) => s.replace(/<!--[\s\S]*?-->/g, "").replace(/<\?xml[\s\S]*?\?>/g, "").replace(/<title>[\s\S]*?<\/title>|<script[\s\S]*?<\/script>/g, "").replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "").replace(/\n\s*/g, " ").trim();
 const source = readFileSync(file, "utf8"); const m = source.match(/^([\s\S]*?const \w+ = )(\{[\s\S]*\})(;?\s*)$/); if (!m) stop(`${file} is not in the kit's format`);

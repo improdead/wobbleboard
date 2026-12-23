@@ -1,5 +1,5 @@
 /* Drawing helpers. Every picture is one SVG, 1600 units wide, drawn like a whiteboard sketch.
-   Read references/sketch.md for what each helper is for and which sizes to use. */
+   Read references/drawing.md for what each helper is for and which sizes to use. */
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const T = (n) => `var(--${n})`;
 // The chosen variant (an optional switch in the header, see VARIANTS in posters.js). The address keeps it: #/setup, or #/setup/aws.

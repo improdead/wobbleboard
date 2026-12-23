@@ -1,4 +1,4 @@
-# Sketch: a clickable whiteboard page
+# How to draw a clickable whiteboard page
 
 One page, one picture at a time. The overview answers the main questions, and
 every part that deserves more opens its own full picture. Work in `posters.js`,
@@ -118,11 +118,11 @@ the parts sheet, under each name), or `is` for an icon.
 An arrow that enters an area from above crosses its label on the left; let it
 enter further right.
 
-Every ready-made sketch, icon and logo is in `examples/pictures/parts-sketch.png`.
+Every ready-made sketch, icon and logo is in `examples/pictures/parts.png`.
 
 ## 5. Layouts that work
 
-All of these are in `examples/sketch/posters.js`; open it and take the closest one.
+All of these are in `examples/password-reset/posters.js`; open it and take the closest one.
 
 **A line with questions** (`overview`). People on the left, areas from left to
 right in the order things happen, the blue box where the decision is made. Inside

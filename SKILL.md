@@ -1,33 +1,33 @@
 ---
-name: illustration
-description: Draw illustrations and diagrams that explain how something works, in two finished styles with ready kits. "Sketch" is a clickable whiteboard page (handwriting, wobbly lines, real logos, numbered steps, every part opens its own picture). "Isometric" is a crafted figure of solids on white plates with names lying on them and thin wires between them, for maps of a system and for live figures inside an app. Use this whenever someone wants a diagram, graph, illustration, architecture picture, system or infrastructure map, flow, explainer page, "how it works" picture, a graph for a customer, a deck or docs, something in the style of Vercel's diagrams, an Excalidraw-like drawing that looks professional, or says a diagram looks bad, generic, confusing or too busy, even if they never say "illustration". It holds the process, the taste rules, the drawing kits, and scripts that find overlaps, cut-off text and dead clicks. Not for charts of numbers (use dataviz) or one richly detailed machine (use anatomy).
+name: wobbleboard
+description: Draw how something works as a clickable whiteboard page, with handwriting, wobbly lines, real logos and numbered steps, where every part opens its own full picture. Use this whenever someone wants to show what happens step by step, such as a flow, a process, the path of a request, what happens when something goes wrong, a "how it works" page, an illustration, diagram or graph for a customer, a deck or docs, something in the style of Vercel's diagrams, or an Excalidraw-like drawing that looks professional. Also when someone says a diagram looks bad, generic, confusing or too busy, even if they never say "whiteboard" or "wobbleboard". It holds the process, the taste rules, the drawing kit, and scripts that find overlaps, cut-off text and dead clicks. Not for a map of what a system is made of (use stackyard, if installed), charts of numbers (dataviz) or one richly detailed machine (anatomy).
 ---
 
-# Illustration
+# Wobbleboard
 
 A picture here has one job: someone who knows nothing about the system looks at
-it for ten seconds and can say how it works. Both styles come from real work
-that went through many rounds of "this looks bad" and "this is confusing"; the
+it for ten seconds and can say how it works. This style comes from real work that
+went through many rounds of "this looks bad" and "this is confusing"; the
 rules below are what those rounds taught.
 
 Look at these before you draw, they are the quality bar:
 
-- `examples/pictures/sketch.png` and `sketch-inside.png`, built by `examples/sketch/posters.js`
-- `examples/pictures/iso-map.png`, built by `examples/iso-map/build.mjs` from the docker-compose file beside it
-- `examples/pictures/iso-scene.png`, built by `examples/iso-scene/build.mjs`
-- `examples/pictures/parts-sketch.png` and `parts-iso.png`: every ready-made drawing, with its name
+- `examples/pictures/password-reset.png`, the overview, and `password-reset-inside.png`, one click deeper; both built by `examples/password-reset/posters.js`
+- `examples/pictures/parts.png`: every ready-made drawing, with its name
 
-## Pick the style
+Then read `references/drawing.md`: the grid, the helpers and the layouts.
 
-| The reader asks | Style | Read next |
-|---|---|---|
-| "What happens, step by step? What happens when it goes wrong? Whose side is it on?" A page to send to a customer, with more detail one click deeper. | **Sketch** | `references/sketch.md` |
-| "What is this made of, and what talks to what?" A map of a system, an infrastructure picture, a place people walk through, a figure inside a product that follows live data. | **Isometric** | `references/isometric.md` |
-| "How much, how many, over time?" | A chart | the `dataviz` skill |
-| "How does this one mechanism work?" and it deserves a real machine with moving parts | One object | the `anatomy` skill, if installed |
+## Is this the right skill?
 
-If the person named a style or sent a reference, that decides it. Otherwise pick
-one, say in a sentence why, and draw. Don't draw both.
+| The reader asks | Use |
+|---|---|
+| "What happens, step by step? What happens when it goes wrong? Whose side is it on?" | this one |
+| "What is this made of, and what talks to what?" | the `stackyard` skill, if installed |
+| "How much, how many, over time?" | the `dataviz` skill |
+| "How does this one mechanism work?" and it deserves a real machine with moving parts | the `anatomy` skill, if installed |
+
+If the better one isn't installed, draw it here. If the person named this skill
+or sent a reference in this style, that decides it.
 
 ## The process
 
@@ -45,18 +45,17 @@ missing one. Something that doesn't exist yet may be drawn, dashed and marked
 "Planned". Something you could not check is left out, or you ask.
 
 **3. Say it in one sentence.** Write the sentence the picture proves, in plain
-words, at most about 48 letters for a sketch's title. It becomes the title or
-the caption. If you can't write it, the picture isn't ready to be drawn.
+words, at most about 48 letters. It becomes the title. If you can't write it,
+the picture isn't ready to be drawn.
 
-**4. Lay it out on paper first.** List the boxes or plates, left to right in the
-order things happen, and who owns each. Work out positions with numbers before
-you write any drawing code. The style's reference has the grid and the sizes.
+**4. Lay it out on paper first.** List the boxes, left to right in the order
+things happen, and who owns each. Work out positions with numbers before you
+write any drawing code. `references/drawing.md` has the grid and the sizes.
 
 **5. Build from the kit.**
 
 ```bash
-node <skill>/scripts/new.mjs sketch <folder>   # then edit posters.js
-node <skill>/scripts/new.mjs iso <folder>      # then edit build.mjs and run it
+node <skill>/scripts/new.mjs <folder>          # then edit posters.js
 node <skill>/scripts/add.mjs icon truck <folder>
 node <skill>/scripts/add.mjs logo stripe <folder>
 ```
@@ -69,7 +68,7 @@ makes a set of pictures feel made by one hand.
 
 ```bash
 node <skill>/scripts/check.mjs <folder>      # overlaps, cut-off words, lines through names, screen sizes
-node <skill>/scripts/clicks.mjs <folder>     # sketch pages: every part, Escape, Back, keyboard, phone
+node <skill>/scripts/clicks.mjs <folder>     # every part, Escape, Back, keyboard, phone
 ```
 
 The checker finds what is measurably wrong. It can't see that a picture is dull,
@@ -107,17 +106,16 @@ copy of the folder before a big change, so going back is easy.
 - **A real logo or a small sketch instead of a word** wherever one exists: the
   Cloudflare logo, a masked face for an attacker, a clipboard for a list.
   People recognise a thing faster than they read its name.
-- **One coloured thing is the subject.** At most one blue box in a sketch, one
-  strong thing in a scene. When everything is coloured, nothing is. In a map of
-  many parts colour tells the groups apart instead, and what is outside is grey.
+- **One coloured thing is the subject.** At most one blue box in a picture. When
+  everything is coloured, nothing is.
 - **Colour means something and always the same thing**: green passes, red is
   stopped, amber is a warning or a fake, grey is ordinary, dashed is not ours or
   not there yet.
 - **Title and logo, then the picture.** No subtitle, no intro, no notes under
   it. Always light, never a dark version. The whole picture fits one screen.
-- **A thing looks like what it is.** A database is disks, three copies are three
-  servers on top of each other, files are in a bucket. A map of identical cubes
-  is only a tidier box diagram.
+- **A thing looks like what it is.** A database is disks, a login is a small
+  login page, a stopped person sees a real 403. A row of identical boxes is only
+  a tidier box diagram.
 - **No generic diagram look.** Rounded boxes joined by curves, tables dressed as
   diagrams, plain Excalidraw shapes and gradient cards were each called bad. If
   a screenshot could come from any tool, it isn't done.
@@ -128,7 +126,7 @@ copy of the folder before a big change, so going back is easy.
 **Words**
 
 - Plain words a customer would use: "Same page for everyone", not "Unified
-  authentication entry point". Sentence case in sketches. No jargon, no
+  authentication entry point". Sentence case. No jargon, no
   marketing, no "seamless".
 - Names, addresses and times in a picture are obviously made up (`shop.com`,
   `10:00:04`) unless they are the reader's own. Never put a secret, a real
@@ -163,13 +161,8 @@ Read the PNG as someone who has never seen the system.
 |---|---|
 | Pictures for a deck, a chat, a document, a phone | `scripts/export.mjs <folder>`: sharp PNGs without the page's buttons. On a phone the page itself scrolls sideways |
 | A page to open or attach | the same command writes `page.html`, one file with everything in it |
-| An SVG | `figure.svg` from the isometric kit carries its own font |
 | A public link | Only when the person asks for one. Use their usual host, add the `preview.png` that `export.mjs` writes as the link picture, and check the page contains nothing private |
 | A design tool (Paper, Figma) | Place the exported PNG. Pasted SVG loses fonts and styles. Use a new file name for each version, because these tools cache pictures by path |
-| Inside a React app | `kit/react/Figure.tsx`, explained at the end of `references/isometric.md` |
-
-In a narrow chat window an isometric figure's names become unreadable, so attach
-the PNG, or cut out close-ups.
 
 Finish by telling the person what the picture shows, where the files are, what
 you checked, and every fact you inferred or could not confirm. If the mark in the
@@ -177,7 +170,8 @@ corner isn't theirs yet, say that too.
 
 ## Files
 
-- `kit/sketch`, `kit/iso`, `kit/react`: what `new.mjs` copies, and the React parts
+- `kit/`: what `new.mjs` copies. Edit `posters.js`; add drawings in `art.js`
+- `references/drawing.md`: how to draw
 - `scripts/`: `new`, `add`, `check`, `clicks`, `shot`, `export`. They need Node 22 and any Chrome, and install nothing. Set `CHROME_PATH` if Chrome isn't found
-- `kit/sketch/brand.js`: the mark in the corner. It is Trident's; change it for another product
-- `LICENSES.md`: fonts and icons
+- `kit/brand.js`: the mark in the corner. It is Trident's; change it for another product
+- `LICENSES.md`: fonts, icons and logos
