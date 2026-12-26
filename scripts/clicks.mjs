@@ -21,7 +21,7 @@ try {
       await press(p, "a.hot", i); n += 1; const now = await id(p); seen.add(now); if (now !== to) bad.add(`${x.id}: "${name}" opened ${now}, not ${to}`);
       if (await p.eval(() => document.querySelectorAll(".poster").length) !== 1) bad.add(`${x.id}: two pictures at once after "${name}"`); await go(p, hash(x));
     }
-    for (const [h, tall] of await p.eval(() => [...document.querySelectorAll("nav a, a.back")].map((a) => [a.getAttribute("href"), a.getBoundingClientRect().height]))) { if (!ids.some((q) => q.id === h.slice(2).split("/")[0])) bad.add(`${x.id}: ${h} leads nowhere`); if (tall < 44) bad.add(`${x.id}: ${h} is only ${Math.round(tall)}px tall, 44 is a finger`); }
+    for (const [h, tall] of await p.eval(() => [...document.querySelectorAll("nav a, a.back")].map((a) => [a.getAttribute("href"), a.offsetHeight]))) { if (!ids.some((q) => q.id === h.slice(2).split("/")[0])) bad.add(`${x.id}: ${h} leads nowhere`); if (tall < 44) bad.add(`${x.id}: ${h} is only ${Math.round(tall)}px tall, 44 is a finger`); }
     if (x.id !== first) { await p.key("Escape"); await p.wait(320); if (await id(p) !== x.up) bad.add(`${x.id}: Escape opened ${await id(p)}, not ${x.up}`); }
     p.errors.forEach((e) => bad.add(e)); await p.close();
   } }));

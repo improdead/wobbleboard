@@ -3,12 +3,12 @@
   "owner": {
     "name": "improdead"
   },
-  "description": "Clickable whiteboard drawings that explain how something works.",
+  "description": "Teaches your agent to explain how something works in hand-drawn, clickable pictures.",
   "plugins": [
     {
       "name": "wobbleboard",
       "source": "./",
-      "description": "Clickable whiteboard drawings that explain how something works."
+      "description": "Teaches your agent to explain how something works in hand-drawn, clickable pictures."
     }
   ]
 }

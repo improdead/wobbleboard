@@ -1,5 +1,5 @@
 // Files to hand over: every picture as a sharp PNG, and the whole page as one HTML file.
-//   node export.mjs <folder> [--out pictures] [--scale 2]
+//   node export.mjs <folder> [--out pictures] [--scale 2]     --scale 4 for print
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -25,6 +25,6 @@ try {
     const file = join(out, `${String(j.i + 1).padStart(2, "0")}-${j.id}${j.tag ? `-${j.tag}` : ""}.png`); const x = Math.max(0, Math.min(head[0], pic[0]) - 10); await p.shot(file, { x, y: 0, width: 1600 - 2 * x, height: h }); saved.push(file); await p.close();
   } }));
   // The small picture a chat app shows under a link.
-  const s = await b.page({ width: 1200, height: 630 }); await s.goto(url); await s.eval(`${hide};document.querySelector('.poster').style.setProperty('--fit','1200px');document.body.style.overflow='hidden'`); await s.wait(120); await s.shot(join(out, "preview.png")); saved.push(join(out, "preview.png"));
+  const s = await b.page({ width: 1200, height: 630 }); await s.goto(url); await s.eval(`${hide};document.querySelector('.poster').style.setProperty('--fit','1200px');document.body.style.overflow='hidden'`); await s.wait(120); await s.shot(join(out, "preview.png"), { x: 0, y: 0, width: 1200, height: 630 }); saved.push(join(out, "preview.png"));
 } finally { await b.close(); }
 console.log(saved.sort().join("\n"));

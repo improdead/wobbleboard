@@ -8,7 +8,7 @@
 @font-face{font-family:Geist;font-weight:100 900;src:url(../../kit/fonts/geist.woff2) format("woff2");font-display:block}
 @font-face{font-family:"JetBrains Mono";font-weight:100 800;src:url(../../kit/fonts/jetbrains-mono.woff2) format("woff2");font-display:block}
 @font-face{font-family:"Patrick Hand";src:url(../../kit/fonts/patrick-hand.woff2) format("woff2");font-display:block}
-:root{color-scheme:only light;--bg:#FBFBFA;--panel:#fff;--area:#F7F7F5;--ink:#1F2328;--sub:#5F6670;--faint:#8B919B;--hair:#D9DBDF;--edge:#5B626D;--zone:#A9AEB8;--sky:#3574D6;--skyBox:#EFF5FE;--green:#2A9D5C;--greenBox:#EDFAF2;--greenText:#1B7A45;--red:#D64545;--redBox:#FDEFEF;--redText:#B83232;--amber:#C98612;--amberBox:#FEF6E6;--amberText:#8F5C00;--focus:#0070F3;--aws:#252F3E}
+:root{color-scheme:only light;--panel:#fff;--ink:#1F2328;--sub:#5F6670;--faint:#8B919B;--rule:#D9DBDF;--edge:#5B626D;--zone:#A9AEB8;--focus:#0070F3}
 *{box-sizing:border-box}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -25,9 +25,9 @@ header>div:first-child{display:flex;align-items:center;min-width:0;flex:1}
 .switch a:hover{color:var(--ink)}
 .switch b{font-weight:400}
 .switch a:not([aria-current]) svg{opacity:.62;transition:opacity .12s}.switch a:hover svg{opacity:1}
-.switch [aria-current]{color:var(--ink);background:var(--panel);border-color:var(--hair);font-weight:500}
+.switch [aria-current]{color:var(--ink);background:var(--panel);border-color:var(--rule);font-weight:500}
 h1{margin:0;font-size:clamp(19px,calc(var(--side)*.0205),30px);line-height:1.15;font-weight:600;letter-spacing:-.026em;outline:0;text-wrap:balance}
-.logo{width:clamp(30px,calc(var(--side)*.03),44px);height:auto;color:var(--ink);flex:none}
+.logo{flex:none;color:var(--ink)}.logo>svg{display:block;height:clamp(30px,calc(var(--side)*.03),44px);width:auto;max-width:180px}
 a,button{color:var(--sub);text-decoration:none;font:400 14px/1 Geist,system-ui,sans-serif}
 .back,button{display:grid;place-items:center;width:44px;height:44px;border-radius:8px;flex:none}
 .back{margin-left:-13px}
@@ -39,11 +39,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
 .pic{display:block;flex:none;width:calc(var(--fit)*var(--zoom,1));height:auto;margin:auto}
 .pic .g{font-family:"Patrick Hand","Chalkboard SE",cursive;font-synthesis:none}.pic .m{font-family:"JetBrains Mono",ui-monospace,monospace}
 .pic a.hot{cursor:pointer;color:var(--faint);outline:0}
-.hot .sk{transition:stroke .12s,stroke-width .12s}
+.hot>.sk,.hot>.b{transition:stroke .12s,stroke-width .12s,fill .12s}
 .hot:hover{color:var(--ink)}
-.hot:hover .sk{stroke:var(--ink);stroke-width:2.2}
-.hot:focus-visible .sk{stroke:var(--focus);stroke-width:2.6}
-.hot .bar{transition:fill .12s}.hot:hover .bar{fill:var(--panel)}.hot:focus-visible .bar{stroke:var(--focus);stroke-width:2.5}
+.hot:hover>.b{fill:rgb(0 0 0/.035)}
+.hot:hover>.sk{stroke:var(--ink);stroke-width:2.2}
+.hot:focus-visible>.b{stroke:var(--focus);stroke-width:3;rx:6px}
 nav{height:52px;padding-bottom:8px}
 nav>*{flex:1 1 0;display:flex}
 nav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap}
@@ -58,11 +58,10 @@ nav .zoom{flex:none}nav .next{justify-content:flex-end}
 </head>
 <body>
 <main id="app"></main>
-<script src="../../kit/brand.js"></script>
-<script src="../../kit/icons.js"></script>
-<script src="../../kit/logos.js"></script>
+<script src="look.js"></script>
+<script src="found.js"></script>
 <script src="../../kit/draw.js"></script>
-<script src="../../kit/art.js"></script>
+<script src="art.js"></script>
 <script src="posters.js"></script>
 <script src="../../kit/app.js"></script>
 </body>

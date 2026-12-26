@@ -3,11 +3,15 @@ const root = document.getElementById("app");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 let current = null;
 
-const iconHtml = (n, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+// The page's own four buttons. Pictures never use these.
+const BUTTON = { "arrow-left": "m12 19-7-7 7-7M19 12H5", "arrow-right": "M5 12h14M12 5l7 7-7 7", plus: "M5 12h14M12 5v14", minus: "M5 12h14" };
+const iconHtml = (n, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${BUTTON[n]}"/></svg>`;
+/** A picture outside the drawing: the mark in the corner, a logo in the switch. */
+const picHtml = (n, h, cls = "") => { const d = Draw(); const size = ART[n] || (FOUND[n] && FOUND[n].box.slice(2)); if (!size) return d.pic(n, 0, 0, 1); const w = (h * size[0]) / size[1]; d.pic(n, w / 2, h / 2, w, h); return `<svg class="${cls}" width="${w.toFixed(1)}" height="${h}" viewBox="0 0 ${w.toFixed(1)} ${h}" aria-hidden="true">${d.out.join("")}</svg>`; };
 const LIST = variants(); V = LIST[0] || V; const FIRST = ORDER[0];
 document.documentElement.style.setProperty("--ratio", Math.max(...ORDER.map((x) => POSTERS[x].height)) / 1600);
-// In the switch: a logo when the variant has one, otherwise an icon and its name.
-const variantHtml = (v) => { if (!v.logo) return `${v.icon ? iconHtml(v.icon, 19) : ""}<b>${esc(v.name)}</b>`; const [x, y, w, t, , body] = LOGOS[v.logo]; const s = v.size || 19; return `<svg width="${Math.round((s * w) / t)}" height="${s}" viewBox="${x} ${y} ${w} ${t}" aria-hidden="true">${body}</svg>`; };
+// In the switch: a picture when the variant has one, and its name unless the picture is a logo that says it.
+const variantHtml = (v) => (v.pic ? picHtml(v.pic, v.size || 19) : "") + (v.pic && FOUND[v.pic] && FOUND[v.pic].kind === "logo" ? "" : `<b>${esc(v.name)}</b>`);
 // One level up: the overview, or the picture a part belongs to.
 const up = (id) => POSTERS[id].up || FIRST;
 const short = (id) => POSTERS[id].name || (id === FIRST ? "Overview" : POSTERS[id].title);
@@ -18,11 +22,11 @@ function html(id) {
   return `<article class="poster" data-id="${id}">
     <header><div>${home ? "" : `<a class="back" href="${href(up(id))}" aria-label="Back to ${esc(short(up(id)).toLowerCase())}">${iconHtml("arrow-left", 20)}</a>`}<h1 tabindex="-1">${esc(p.title)}</h1></div>
       ${LIST.length > 1 ? `<div class="switch" role="group" aria-label="${esc(VARIANTS.label)}"><span>${esc(VARIANTS.label)}</span>${LIST.map((v) => `<a href="${href(p.only && p.only !== v.id ? up(id) : id, v.id)}" aria-label="${esc(v.name)}" title="${esc(v.name)}"${v === V ? ' aria-current="true"' : ""}>${variantHtml(v)}</a>`).join("")}</div>` : ""}
-      <svg class="logo" viewBox="${BRAND.mark[0]}" role="img" aria-label="${esc(BRAND.name)}">${BRAND.mark[1]}</svg></header>
+      ${LOOK.mark ? `<div class="logo" role="img" aria-label="${esc(LOOK.name || LOOK.mark)}">${picHtml(LOOK.mark, 44)}</div>` : ""}</header>
     <div class="scroll" tabindex="-1">${svgFor(p)}</div>
     <nav aria-label="More pictures"><div>${prev && !home ? `<a href="${href(prev)}">${iconHtml("arrow-left")}${esc(short(prev))}</a>` : ""}</div>
       <div class="zoom"><button data-zoom="-1" aria-label="Zoom out" disabled>${iconHtml("minus")}</button><button data-zoom="1" aria-label="Zoom in">${iconHtml("plus")}</button></div>
-      <div class="next">${next && next !== id ? `<a href="${href(next)}">${esc(short(next))}${iconHtml("arrow-right")}</a>` : ""}</div></nav>
+      <div class="next">${next && next !== id && (home || next !== prev) ? `<a href="${href(next)}">${esc(short(next))}${iconHtml("arrow-right")}</a>` : ""}</div></nav>
   </article>`;
 }
 
